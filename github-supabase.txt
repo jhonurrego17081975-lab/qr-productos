@@ -1,0 +1,52 @@
+github - supabase
+
+github - usuario gmail
+
+supabase 
+base qr_productos
+clave: tE4iPR6r3pcS3MCl
+
+url original supabase
+local
+DATABASE_URL=postgresql://postgres:tE4iPR6r3pcS3MCl@db.nesebrnmozowormboyan.supabase.co:5432/postgres
+internet
+DATABASE_URL= postgresql://postgres.nesebrnmozowormboyan:tE4iPR6r3pcS3MCl@aws-1-us-east-2.pooler.supabase.com:5432/postgres
+
+usuario en pythonanywhere.com
+jhonurrego17081975pw
+clave: JjuGeocom2030*.
+co: gmail
+
+
+cd ~/qr_productos
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+python -c "from app import init_db; init_db()"
+
+nano ~/qr_productos/.env
+
+SECRET_KEY=una-clave-secreta-larga-y-distinta-a-local
+DATABASE_URL=postgresql://postgres.nesebrnmozowormboyan:tE4iPR6r3pcS3MCl@aws-1-us-east-2.pooler.supabase.com:5432/postgres
+
+proyecto
+/home/jhonurrego17081975pw/qr_productos
+
+SECRET_KEY=tu-clave-secreta-segura
+DATABASE_URL=postgresql://postgres.nesebrnmozowormboyan:tE4iPR6r3pcS3MCl@aws-1-us-east-2.pooler.supabase.com:6543/postgres?sslmode=require
+
+repositorio github
+https://github.com/jhonurrego17081975-lab/qr-productos.git
+
+git remote add origin https://github.com/jhonurrego17081975-lab/qr-productos.git
+
+PowerShell
+git init
+git status
+git add .
+git commit -m "Version inicial del sistema de productos con QR"
+git branch -M main
+git remote add origin https://github.com/jhonurrego17081975-lab/qr-productos.git
+git push -u origin main

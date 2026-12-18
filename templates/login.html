@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 80px auto;">
+  <h2 style="margin-top:0;">Iniciar Sesión</h2>
+  <form method="POST">
+    <label>Usuario (codigo_user)</label>
+    <input type="text" name="codigo_user" required placeholder="admin o operador">
+    <label>Clave</label>
+    <input type="password" name="clave" required placeholder="••••••••">
+    <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+  </form>
+</div>
+{% endblock %}

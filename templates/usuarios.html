@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Gestión de Usuarios{% endblock %}
+{% block content %}
+<div class="card">
+  <h3 style="margin-top:0;">Crear Usuario</h3>
+  <form method="POST">
+    <div class="grid-form">
+      <div>
+        <label>Usuario (codigo_user)</label>
+        <input type="text" name="codigo_user" required>
+      </div>
+      <div>
+        <label>Clave</label>
+        <input type="password" name="clave" required>
+      </div>
+      <div>
+        <label>Rol</label>
+        <select name="rol">
+          <option value="1">1 - Operador (solo consulta)</option>
+          <option value="0">0 - Administrador (todos los permisos)</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Crear Usuario</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Usuarios Registrados</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Rol</th>
+        <th>Creado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in usuarios %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td><strong>{{ u.codigo_user }}</strong></td>
+        <td>{{ '0 - Admin' if u.rol == 0 else '1 - Operador' }}</td>
+        <td>{{ u.creado_en }}</td>
+        <td>
+          {% if u.codigo_user != session.get('user') %}
+          <form method="POST" action="{{ url_for('eliminar_usuario', codigo_user=u.codigo_user) }}" onsubmit="return confirm('¿Eliminar usuario?');">
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+          </form>
+          {% else %}
+            <span style="color:#94a3b8; font-size:12px;">En sesión</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

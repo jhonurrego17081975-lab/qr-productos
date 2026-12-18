@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Productos y Códigos QR{% endblock %}
+{% block content %}
+
+{% if session.get('rol') == 0 %}
+<div class="card">
+  <h3 style="margin-top:0;">Registrar Producto y Generar QR</h3>
+  <form method="POST" action="{{ url_for('crear_producto') }}" enctype="multipart/form-data">
+    <div class="grid-form">
+      <div>
+        <label>Código ID *</label>
+        <input type="text" name="codigo_id" required placeholder="Ej: PRD-001">
+      </div>
+      <div>
+        <label>Descripción *</label>
+        <input type="text" name="descripcion" required placeholder="Ej: Teclado mecánico">
+      </div>
+      <div>
+        <label>Precio *</label>
+        <input type="number" step="0.01" min="0" name="precio" required placeholder="0.00">
+      </div>
+      <div>
+        <label>Código de barras *</label>
+        <input type="text" name="codigo_barras" required placeholder="Ej: 7701234567890">
+      </div>
+      <div>
+        <label>Imagen del producto (opcional)</label>
+        <input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar y Generar QR</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+    <h3 style="margin:0;">Listado de Productos</h3>
+    <form method="GET" style="display:flex; gap:8px;">
+      <input type="text" name="q" value="{{ q }}" placeholder="Buscar por código, descripción o barras..." style="margin:0; width:260px;">
+      <button type="submit" class="btn btn-secondary">Buscar</button>
+    </form>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Imagen</th>
+        <th>Código ID</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Cód. Barras</th>
+        <th>Código QR</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr>
+        <td>
+          {% if p.imagen %}
+            <img src="{{ url_for('static', filename='uploads/' + p.imagen) }}" alt="{{ p.codigo_id }}" width="60" style="border-radius:6px; object-fit:cover;">
+          {% else %}
+            <span style="color:#94a3b8; font-size:12px;">Sin imagen</span>
+          {% endif %}
+        </td>
+        <td><strong>{{ p.codigo_id }}</strong></td>
+        <td>{{ p.descripcion }}</td>
+        <td>${{ "%.2f"|format(p.precio) }}</td>
+        <td>{{ p.codigo_barras }}</td>
+        <td>
+          <img src="{{ url_for('static', filename='qrs/' + p.qr_filename) }}" alt="QR {{ p.codigo_id }}" width="90">
+        </td>
+        <td>
+          <a href="{{ url_for('descargar_qr', codigo_id=p.codigo_id) }}" class="btn btn-primary" style="margin-bottom:4px;">Descargar PNG</a>
+          {% if session.get('rol') == 0 %}
+          <form method="POST" action="{{ url_for('eliminar_producto', codigo_id=p.codigo_id) }}" onsubmit="return confirm('¿Eliminar este producto y su QR?');">
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" style="text-align:center; color:#64748b;">No hay productos registrados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
